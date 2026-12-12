@@ -309,6 +309,28 @@ body::before{z-index:1}
 .card .b{font-size:1.02rem;line-height:1.15;padding:.7rem .8rem;text-align:center}
 .letter p{font-size:1.3rem}
 .pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:contrast(1.08) saturate(.85)}
+
+/* bigger screens */
+#ba,#fa,#la{width:min(780px,95vw);height:min(56vh,480px)}
+@keyframes bup{to{transform:translateY(-72vh) rotate(12deg)}}
+.arena b{font-size:3.6rem}
+.sky{width:min(780px,95vw);height:min(52vh,440px)}
+@keyframes lan{0%{transform:translateY(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateY(-52vh);opacity:0}}
+.ln span{font-size:1.2rem}
+#cs{width:min(840px,96vw);height:500px}
+#cat2{font-size:4rem;margin:-32px 0 0 -32px}
+.mg{grid-template-columns:repeat(4,80px);gap:10px}
+.mc{height:92px;font-size:2rem}.mc u{font-size:2.3rem}
+.pscroll{width:min(820px,96vw);overflow-x:auto;margin-top:1.2rem;padding-bottom:8px;touch-action:pan-x}
+.pw{position:relative;display:flex;height:230px;min-width:600px;border:2px solid #e8c9a0;border-radius:6px;background:#000;box-shadow:0 10px 30px #000b}
+.wk{flex:1;background:linear-gradient(#fffaf0,#e9dcc4);border:0;border-right:1px solid #8a7050;border-radius:0 0 6px 6px;cursor:pointer;color:#7a0c1a;font:700 .8rem Jost,sans-serif;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;min-width:0}
+.wk.down{background:linear-gradient(#ffd9c0,#e8b88a);transform:translateY(2px)}
+.bk{position:absolute;top:0;width:4.4%;height:60%;transform:translateX(-50%);background:linear-gradient(#2a0509,#000);border:1px solid #000;border-radius:0 0 4px 4px;z-index:2;cursor:pointer;box-shadow:0 4px 6px #000a;padding:0}
+.bk.down{background:linear-gradient(#a5122a,#2a0509)}
+.letter{width:min(940px,96vw)}
+.letter .cols{column-count:2;column-gap:2.4rem;margin-top:.6rem}
+.letter .cols p{break-inside:avoid-column;margin-top:.5rem}
+@media(max-width:640px){.letter .cols{column-count:1}.mg{grid-template-columns:repeat(4,70px)}.mc{height:82px}}
 </style></head><body>
 <div id="bgfx"></div>
 <div class="frame"></div>
@@ -339,7 +361,7 @@ body::before{z-index:1}
 <section class="s"><div class="eyebrow">game 03 · scratch card</div><h1>You <em>won</em> something!</h1><div class="scr paper"><div>🎁 Your gift: a day full of smiles</div><canvas id="sc" width="284" height="144"></canvas></div><p>Scratch the silver part with your finger.</p></section>
 <section class="s"><div class="eyebrow">game 04 · wheel of gifts</div><h1>Spin the <em>wheel</em></h1><div class="wheelw"><div id="wh"></div></div><button class="btn" id="spin">Spin</button><p id="wr">Spin to see your gift.</p></section>
 <section class="s"><div class="eyebrow">game 05 · tap challenge</div><h1>Tap the star.<br><em>10 seconds. Go!</em></h1><button class="tap" id="th">⭐</button><div class="big" id="tn" style="font-size:3rem;margin-top:.6rem">0</div><p id="ts">Starts on your first tap.</p></section>
-<section class="s"><div class="eyebrow">game 06 · memory match</div><h1>Find the <em>pairs</em></h1><div class="mg" id="mg"></div><p id="mm">16 cards. Take your time.</p></section>
+<section class="s"><div class="eyebrow">game 06 · memory match</div><h1>Find the <em>pairs</em></h1><div class="mg" id="mg"></div><p id="mm">20 cards. Take your time.</p></section>
 <section class="s"><div class="eyebrow">birthday coupons · tap to flip</div><h1 style="font-size:clamp(2.4rem,9vw,3.8rem)">Just for <em>Enzo</em></h1><div class="cards" id="cards"><div class="card"><div><span class="a">The Birthday Star Pass ⭐</span><span class="b">Today, you get to be everyone’s favourite human.</span></div></div><div class="card"><div><span class="a">The Unlimited Smiles Coupon 🌸</span><span class="b">Redeem for endless compliments and happy vibes.</span></div></div><div class="card"><div><span class="a">The Virtual Hug Pass 🧸</span><span class="b">One giant, extra-squeezy hug across the screen.</span></div></div><div class="card"><div><span class="a">The Forever Friend Pass 💗</span><span class="b">A reminder that miles don’t make friendships any less special.</span></div></div></div></section>
 <section class="s"><div class="eyebrow">fortune cookie</div><div class="cookie" id="ck">🥠</div><h1 style="font-size:clamp(2.2rem,8vw,3.4rem)" id="ft">Open it<br><em>(tap the cookie)</em></h1></section>
 <section class="s"><div class="eyebrow">make a wish</div><div class="cookie" id="cake">🕯️🎂</div><h1 style="font-size:clamp(2.4rem,9vw,3.8rem)" id="wt">Tap the cake<br><em>and blow</em></h1><p id="wp">Close your eyes and make a wish. I hope it comes true.</p></section>
@@ -348,7 +370,7 @@ body::before{z-index:1}
 <section class="s"><div class="eyebrow">cuteness meter</div><h1>Type your name.<br><em>Let’s measure your cuteness!</em></h1><input type="text" id="cn" placeholder="Your name" maxlength="20"><div class="bar"><i id="cb"></i></div><button class="btn" id="cg">Measure</button><p id="cr"></p></section>
 <section class="s"><div class="eyebrow">dance break</div><h1>Enzo’s <em>dance party</em></h1><div class="dance"><span>🕺</span><span>🪩</span><span>💃</span></div><button class="btn" id="dbtn">Lights on / off</button><p>Nobody is watching. Just dance.</p></section>
 <section class="s"><div class="eyebrow">hold to charge</div><h1>Sending you<br><em>a big hug</em></h1><div class="hug" id="hh">🫂</div><div class="bar"><i id="hb"></i></div><p id="ht">Hold the hug until it is full.</p></section>
-<section class="s"><div class="eyebrow">a little letter</div><div class="letter paper"><h1 style="color:var(--plum);font-size:2.1rem;text-shadow:none;text-align:center">HAPPYYYY BIRTHDAYYYYY ENZOOOO 🎀</h1><p style="font-size:1.3rem">LOOK WHO’S GETTING OLDER, STILL A LITTLE WEIRDO, STILL A CERTIFIED FREAK AND SOMEHOW GETTING CUTER!! SIRRR, WHO GAVE YOU PERMISSION TO BE THIS MUCH HANDSOME???</p><p style="font-size:1.3rem">I hope your day is filled with cake, gifts, attention and an unreasonable amount of people worshipping your existence. You better enjoy every second because today is YOUR day to be an insufferable little princess.</p><p style="font-size:1.3rem">Sending you 738 hugs, a suspicious amount of forehead kisses and enough love to make you blush.</p><p style="color:var(--rose);font-size:1.6rem">STAY FREAKY, DADDY ENZOOOO. 🫦✨</p></div></section>
+<section class="s"><div class="eyebrow">a little letter</div><div class="letter paper"><h1 style="color:var(--plum);font-size:2.1rem;text-shadow:none;text-align:center">HAPPYYYY BIRTHDAYYYYY ENZOOOO 🎀</h1><div class="cols"><p style="font-size:1.3rem">LOOK WHO’S GETTING OLDER, STILL A LITTLE WEIRDO, STILL A CERTIFIED FREAK AND SOMEHOW GETTING CUTER!! SIRRR, WHO GAVE YOU PERMISSION TO BE THIS MUCH HANDSOME???</p><p style="font-size:1.3rem">I hope your day is filled with cake, gifts, attention and an unreasonable amount of people worshipping your existence. You better enjoy every second because today is YOUR day to be an insufferable little princess.</p><p style="font-size:1.3rem">Sending you 738 hugs, a suspicious amount of forehead kisses and enough love to make you blush.</p><p style="color:var(--rose);font-size:1.6rem">STAY FREAKY, DADDY ENZOOOO. 🫦✨</p></div></div></section>
 <!-- 19 -->
 <section class="s"><div class="eyebrow">make a wish · for real</div><h1>Send up a <em>lantern</em></h1><div class="sky" id="sky"></div><div class="namer"><input type="text" id="wish" placeholder="Type a wish…" maxlength="40"><button class="btn" id="wsend">Send</button></div><p id="wmsg">Your wish floats up to the stars. Only you can see it.</p></section>
 <!-- 20 -->
@@ -390,7 +412,7 @@ body::before{z-index:1}
 <!-- 22 -->
 <section class="s"><div class="eyebrow">game 08 · red dot</div><h1>Catch the <em>red dot</em></h1><div class="arena" id="la" style="touch-action:none;cursor:none"><div id="cat2">🐈</div><div id="dot"></div></div><p id="lm">Move the red dot. Your cat will chase it!</p></section>
 <!-- 23 -->
-<section class="s"><div class="eyebrow">music time</div><h1>Meow <em>piano</em></h1><div class="kp" id="kp"></div><p id="km">Tap the cats to make them sing. Try a little tune!</p></section>
+<section class="s"><div class="eyebrow">music time</div><h1>Meow <em>piano</em></h1><div class="pscroll"><div class="pw" id="kp"></div></div><p id="km">Play the keys. Every note is a meow! Try a little tune.</p></section>
 <!-- 24 -->
 <section class="s" id="bed"><div class="eyebrow">goodnight</div><h1>Bedtime for <em class="cn">your cat</em></h1><div id="bd"><span id="awk">🐈</span><svg id="slc" viewBox="0 0 180 110"><g class="bd"><path d="M30 80C8 96 60 104 120 92" fill="none" stroke="#e8b27c" stroke-width="13" stroke-linecap="round"/><ellipse cx="86" cy="72" rx="66" ry="32" fill="#f9e3cb"/><path d="M40 56c18-14 50-16 70-6-8 10-10 26-4 40-30 6-56-6-66-34z" fill="#e8b27c"/><circle cx="128" cy="68" r="30" fill="#f9e3cb"/><path d="M104 52L106 24l22 16zM150 52l-2-28-22 16z" fill="#f9e3cb"/><path d="M109 46l1-14 11 9zM147 46l-1-14-11 9z" fill="#d98a93"/><path d="M112 66q8 8 16 0M132 66q8 8 16 0" stroke="#2a1218" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="108" cy="80" rx="7" ry="4" fill="#ff8fa3" opacity=".7"/><ellipse cx="152" cy="80" rx="7" ry="4" fill="#ff8fa3" opacity=".7"/><path d="M127 76h6l-3 4z" fill="#ff7a95"/><path d="M130 80q-3 5-8 2M130 80q3 5 8 2" stroke="#2a1218" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="116" cy="94" rx="14" ry="7" fill="#fff6ec"/><ellipse cx="142" cy="95" rx="14" ry="7" fill="#fff6ec"/></g></svg><span id="moon">🌙</span><span id="zq">💤</span></div><button class="btn" id="lamp">Turn off the lamp 💡</button><p id="bt">It is getting late…</p></section>
 <!-- 25 -->
@@ -433,7 +455,7 @@ function go(n){
 }
 function unlock(){open_=true;$("lock").classList.add("gone");$("nav").classList.add("show");$("mute").classList.add("show");go(0);hearts(innerWidth/2,innerHeight/2,110);burst(innerWidth/2,innerHeight/2,40)}
 $("next").onclick=function(){go(cur+1)};$("prev").onclick=function(){go(cur-1)};
-var tx=null;document.addEventListener("touchstart",function(e){tx=e.target.closest("canvas,input,#ba,#cs,#wh,.hug,.tap,.mg,.tray,#ca,#fa,#la,#sky")?null:e.touches[0].clientX},{passive:true});
+var tx=null;document.addEventListener("touchstart",function(e){tx=e.target.closest("canvas,input,#ba,#cs,#wh,.hug,.tap,.mg,.tray,#ca,#fa,#la,#sky,.pscroll")?null:e.touches[0].clientX},{passive:true});
 document.addEventListener("touchend",function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(cur+(d<0?1:-1));tx=null},{passive:true});
 $("mute").onclick=function(){amute=!amute;aud.muted=amute;if(gN)gN.gain.value=amute?0:.9;this.textContent=amute?"♪ sound off":"♪ sound on"};
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&open_){if(AX&&AX.state==="suspended")AX.resume();if(!fell&&aud.paused&&!amute)aud.play().catch(function(){})}});
@@ -479,8 +501,8 @@ $("th").onpointerdown=function(e){if(ts==2)return;if(!ts){ts=1;var s=10;$("ts").
 H[8]=function(){clearInterval(tti);tc=0;ts=0;$("tn").textContent=0;$("ts").textContent="Starts on your first tap."};
 $("ts").onclick=function(){if(ts==2)H[8]()};
 /* 9 memory */
-H[9]=function(){var e=["🍰","🎉","🎁","🐱","🎈","🌸","🍓","🎵"],d=e.concat(e).sort(function(){return R()-.5}),g=$("mg"),op=[],m=0,lk=false;g.innerHTML="";$("mm").textContent="16 cards. Take your time.";
-  d.forEach(function(x){var c=document.createElement("button");c.className="mc";c.innerHTML="<i>♡</i><u>"+x+"</u>";c.onclick=function(){if(lk||c.classList.contains("up"))return;c.classList.add("up");op.push(c);if(op.length==2){lk=true;if(op[0].lastChild.textContent==op[1].lastChild.textContent){m++;op=[];lk=false;if(m==8){burst(innerWidth/2,innerHeight/2,120);$("mm").textContent="You got them all! Great memory 💗"}}else setTimeout(function(){op.forEach(function(o){o.classList.remove("up")});op=[];lk=false},800)}};g.appendChild(c)})};
+H[9]=function(){var e=["🍰","🎉","🎁","🐱","🎈","🌸","🍓","🎵","🧸","💖"],d=e.concat(e).sort(function(){return R()-.5}),g=$("mg"),op=[],m=0,lk=false;g.innerHTML="";$("mm").textContent="20 cards. Take your time.";
+  d.forEach(function(x){var c=document.createElement("button");c.className="mc";c.innerHTML="<i>♡</i><u>"+x+"</u>";c.onclick=function(){if(lk||c.classList.contains("up"))return;c.classList.add("up");op.push(c);if(op.length==2){lk=true;if(op[0].lastChild.textContent==op[1].lastChild.textContent){m++;op=[];lk=false;if(m==10){burst(innerWidth/2,innerHeight/2,120);$("mm").textContent="You got them all! Great memory 💗"}}else setTimeout(function(){op.forEach(function(o){o.classList.remove("up")});op=[];lk=false},800)}};g.appendChild(c)})};
 /* 10 coupons */
 [].forEach.call(document.querySelectorAll(".card"),function(c){c.onclick=function(){c.classList.toggle("f")}});
 /* 11 fortune */
@@ -505,7 +527,7 @@ $("hh").onpointerup=$("hh").onpointerleave=$("hh").onpointercancel=hstop;
 H[17]=function(){hv=0;hs();$("ht").textContent="Hold the hug until it is full."};
 /* 19 cat */
 var catName="your cat",cs=$("cs"),cw=$("cw"),sv=$("cc"),hd=$("hand"),pl=$("pl"),pr=$("pr"),hE=$("hd"),bf=$("bf"),yb=$("yb"),mx=0,my=0,inside=false,drag=false,raf=0,last=0,purr=0,hpt=0,zt=0,dir=1,treats=0,moving=false,ball={x:0,y:0,vx:0,vy:0,cd:0},bfp={x:0,y:0};
-var SP=[{f:.14,h:0},{f:.5,h:0},{f:.86,h:0},{f:.28,h:78},{f:.72,h:78},{f:.12,h:150},{f:.5,h:155},{f:.88,h:150},{f:.3,h:200},{f:.7,h:204}],
+var SP=[{f:.12,h:0},{f:.5,h:0},{f:.88,h:0},{f:.24,h:84},{f:.76,h:84},{f:.1,h:170},{f:.5,h:176},{f:.9,h:170},{f:.28,h:262},{f:.72,h:266},{f:.5,h:350}],
 cat={x:0,h:0,y:0,mode:"idle",act:"",t:1,ci:1,sx:1,sy:1,eat:0,full:false,at:0,bat:0,tx:0,zi:0};
 function lerp(a,b,t){return a+(b-a)*t}
 function say(t){$("cp").textContent=t}
@@ -596,7 +618,10 @@ H[26]=function(){var A=$("la"),c=$("cat2"),d=$("dot"),w=A.clientWidth,h=A.client
 X[26]=function(){cancelAnimationFrame(lraf)};
 /* 23 meow piano */
 var AC;function meow(f){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,o=AC.createOscillator(),fi=AC.createBiquadFilter(),g=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f*2.1,t+.12);o.frequency.exponentialRampToValueAtTime(f*1.1,t+.55);fi.type="bandpass";fi.Q.value=2.5;fi.frequency.setValueAtTime(900,t);fi.frequency.linearRampToValueAtTime(1800,t+.15);fi.frequency.linearRampToValueAtTime(700,t+.55);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(fi);fi.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.65)}catch(e){}}
-["😺","😸","😻","😼","😽","🙀","😹","🐱"].forEach(function(e,i){var b=document.createElement("button");b.textContent=e;b.onclick=function(ev){meow([262,294,330,349,392,440,494,523][i]);b.classList.add("hit");setTimeout(function(){b.classList.remove("hit")},150);burst(ev.clientX,ev.clientY,8);$("km").textContent="Meow! 🎵"};$("kp").appendChild(b)});
+var PW=[["C4",261.63],["D4",293.66],["E4",329.63],["F4",349.23],["G4",392],["A4",440],["B4",493.88],["C5",523.25],["D5",587.33],["E5",659.25],["F5",698.46],["G5",783.99],["A5",880],["B5",987.77]],PB={0:277.18,1:311.13,3:369.99,4:415.3,5:466.16,7:554.37,8:622.25,10:739.99,11:830.61,12:932.33};
+function pkey(el,f){var play=function(){meow(f);el.classList.add("down");setTimeout(function(){el.classList.remove("down")},170);$("km").textContent="Meow! 🎵"};el.onpointerdown=function(e){e.preventDefault();play()};el.onpointerenter=function(e){if(e.buttons===1&&e.pointerType==="mouse")play()}}
+PW.forEach(function(k,i){var b=document.createElement("button");b.className="wk";b.textContent=k[0][0]==="C"?k[0]:"";pkey(b,k[1]);$("kp").appendChild(b)});
+for(var bi in PB){var b2=document.createElement("button");b2.className="bk";b2.style.left=((+bi+1)*100/14)+"%";pkey(b2,PB[bi]);$("kp").appendChild(b2)}
 /* 24 bedtime */
 $("lamp").onclick=function(){var b=$("bed"),d=b.classList.toggle("dark");this.textContent=d?"Wake it up ☀️":"Turn off the lamp 💡";$("bt").textContent=d?"Sweet dreams, "+catName+" 🌙 And happy birthday once more, Enzo!":"It is getting late…";if(d)burst(innerWidth/2,innerHeight/3,60)};
 H[28]=function(){$("bed").classList.remove("dark");$("lamp").textContent="Turn off the lamp 💡";$("bt").textContent="It is getting late…"};
