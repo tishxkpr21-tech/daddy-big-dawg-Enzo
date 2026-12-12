@@ -331,6 +331,10 @@ body::before{z-index:1}
 .letter .cols{column-count:2;column-gap:2.4rem;margin-top:.6rem}
 .letter .cols p{break-inside:avoid-column;margin-top:.5rem}
 @media(max-width:640px){.letter .cols{column-count:1}.mg{grid-template-columns:repeat(4,70px)}.mc{height:82px}}
+/* memory: horizontal 5 x 4 */
+.mg{width:min(740px,94vw);grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mc{height:clamp(72px,12.5vw,108px);font-size:2rem}
+.mc u{font-size:clamp(1.8rem,5vw,2.8rem)}
 </style></head><body>
 <div id="bgfx"></div>
 <div class="frame"></div>
